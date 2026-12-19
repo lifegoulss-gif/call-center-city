@@ -113,7 +113,8 @@ function open(call) {
   $("#d-title").textContent = p.name;
   const what = { inbound: "called in", outbound: "is being called by Adam", chat: "is chatting with Hala on WhatsApp", collections: "is being called about an overdue installment" }[call.kind];
   const fn = p.name.split(" ")[0];
-  $("#d-sub").textContent = `${fn} ${what}. In this simulation, ${fn} ${p.persona.desc}.`;
+  const persona = call.kind === "collections" && ["ready", "curious", "haggler", "elderly"].includes(p.persona.id) ? "means to pay but hasn't yet" : p.persona.desc;
+  $("#d-sub").textContent = `${fn} ${what}. In this simulation, ${fn} ${persona}.`;
   const tk = $("#takeover");
   tk.disabled = call.kind === "collections" || call.status === "ended" || call.humanControlled;
   tk.title = call.kind === "collections" ? "Collections calls verify identity first, so you can't role-play the customer." : "";
