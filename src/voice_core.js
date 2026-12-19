@@ -40,16 +40,16 @@ export async function speak(text, gender, style = "") {
   }
   if (!("speechSynthesis" in window)) return;
   const v = best(gender[0], gender.length > 1 ? best(gender[0]) : null);
-  // speak sentence by sentence: browser voices sound more natural in short phrases, with a breath between
-  for (const s of text.match(/[^.!?]+[.!?]*/g) || [text]) {
+  // one utterance per turn: no gaps. Only very long text is split (some voices stop after ~200 characters).
+  const chunks = text.length > 190 ? text.match(/[^.!?]+[.!?]*/g) : [text];
+  for (const c of chunks) {
     await new Promise((res) => {
-      const u = new SpeechSynthesisUtterance(s.trim());
+      const u = new SpeechSynthesisUtterance(c.trim());
       if (v) { u.voice = v; u.lang = v.lang; }
-      u.rate = 1.0; u.pitch = 1.0;
+      u.rate = 1.05; u.pitch = 1.0;
       u.onend = u.onerror = res;
       speechSynthesis.speak(u);
     });
-    await new Promise((r) => setTimeout(r, 140));
   }
 }
 export function hush() { if ("speechSynthesis" in window) speechSynthesis.cancel(); if (current) { current.pause(); current = null; } }
