@@ -3,6 +3,9 @@
 //  2. Free: the best voice the browser has. Google and "Natural"/"Premium" voices sound far less robotic than the defaults.
 import { speak as speakCore, hush, canSpeak as canSpeakCore, setKey, hasKey } from "./voice_core.js";
 export { setKey, hasKey };
+
+const FEMALE = new Set(["Aisha", "Priya", "Fatima", "Layla", "Sofia", "Mariam", "Elena", "Noor", "Zara", "Grace", "Meera", "Hind",
+  "Amira", "Salma", "Nadia", "Sara", "Hala", "Rania"]);
 export const canSpeak = canSpeakCore;
 export const stopSpeaking = hush;
 export const canListen = () => "webkitSpeechRecognition" in window || "SpeechRecognition" in window;
@@ -22,7 +25,9 @@ export function speak(text, { who, lang, agentName }) {
   }
   const gender = FEMALE.has(agentName) ? "f" : "m";
   const style = who === "agent" ? "A friendly, professional call centre agent in Dubai." : "A customer on the phone, casual and natural.";
-  return speakCore(text.replace(/AED ([\d.]+) million/g, "$1 million dirhams").replace(/AED ([\d,]+)/g, "$1 dirhams"), who === "customer" && gender === "f" && FEMALE.has(agentName) ? "f" : gender, style);
+  // agents and customers get different voices even when both are women or both are men
+  const voice = who === "agent" ? gender : gender === "f" ? "f2" : "m2";
+  return speakCore(text.replace(/AED ([\d.]+) million/g, "$1 million dirhams").replace(/AED ([\d,]+)/g, "$1 dirhams"), voice, style);
 }
 
 export function listenOnce(onText, onEnd) {

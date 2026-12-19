@@ -39,7 +39,7 @@ export async function speak(text, gender, style = "") {
     } catch (e) { console.warn("Natural voice failed, using the browser voice:", e.message); }
   }
   if (!("speechSynthesis" in window)) return;
-  const v = best(gender);
+  const v = best(gender[0], gender.length > 1 ? best(gender[0]) : null);
   // speak sentence by sentence: browser voices sound more natural in short phrases, with a breath between
   for (const s of text.match(/[^.!?]+[.!?]*/g) || [text]) {
     await new Promise((res) => {
