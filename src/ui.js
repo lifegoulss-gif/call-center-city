@@ -273,3 +273,8 @@ renderChrome();
 requestAnimationFrame(frame);
 window.world = world; // for the curious: open the console and poke at it
 window.openCall = (id) => open(world.live.get(id) || world.calls.find((c) => c.id === id));
+
+$("#key-form").addEventListener("submit", (e) => {
+  e.preventDefault(); setKey($("#key").value); $("#key").value = "";
+  $("#d-note").textContent = hasKey() ? "Natural voices on for this tab. Press Listen." : "Key cleared.";
+});
