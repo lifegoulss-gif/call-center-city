@@ -66,6 +66,11 @@
           <button id="listen" aria-pressed="false">Listen</button>
           <button id="takeover">Take over as the customer</button>
         </div>
+        <details class="natural">
+          <summary>Want human-sounding voices?</summary>
+          <p>Listen uses your browser's built-in voices, which are free. For natural voices, paste an OpenAI key. It stays in this tab only and is sent only to OpenAI.</p>
+          <form id="key-form"><input id="key" type="password" placeholder="sk-…" autocomplete="off" aria-label="OpenAI API key"><button type="submit">Use</button></form>
+        </details>
       </header>
       <ol id="transcript" class="transcript" aria-live="polite"></ol>
       <form id="reply" hidden>

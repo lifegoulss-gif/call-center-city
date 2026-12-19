@@ -1,7 +1,7 @@
 import { World, POLICY } from "./world.js";
 import { CityMap } from "./map.js";
 import { aed } from "./agents.js";
-import { speak, stopSpeaking, canSpeak, canListen, listenOnce } from "./voice.js";
+import { speak, stopSpeaking, canSpeak, canListen, listenOnce, setKey, hasKey } from "./voice.js";
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -229,6 +229,10 @@ $("#kill").addEventListener("click", () => {
   }
 });
 $("#close").addEventListener("click", close);
+$("#key-form").addEventListener("submit", (e) => {
+  e.preventDefault(); setKey($("#key").value); $("#key").value = "";
+  e.target.closest("details").querySelector("summary").textContent = hasKey() ? "Natural voices are on" : "Want human-sounding voices?";
+});
 $("#live-list").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.closest("li[data-id]")?.click(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 $("#listen").hidden = !canSpeak();
