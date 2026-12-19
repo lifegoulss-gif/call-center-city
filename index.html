@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call Center City: a live AI call centre you can watch</title>
+<meta name="description" content="Inbound, outbound, WhatsApp and collections AI agents working a simulated Dubai property developer's customers in real time, with guardrails you can test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <h1>Call Center City</h1>
+    <p>AI agents working <b>Dune &amp; Harbour Properties</b>' customers, live. Every person here is simulated.</p>
+  </div>
+  <div class="clock" aria-live="off"><span id="day">Thursday</span><strong id="clock">09:40</strong></div>
+  <div class="speed" role="group" aria-label="Simulation speed">
+    <button data-speed="1">1×</button><button data-speed="10" aria-pressed="true">10×</button><button data-speed="60">60×</button>
+  </div>
+  <div class="budget">
+    <label for="budget-meter">Outbound budget today</label>
+    <meter id="budget-meter" min="0" max="600" low="400" high="540" optimum="0" value="0"></meter>
+    <span id="budget-text">AED 0 of 600</span>
+  </div>
+  <button id="kill" class="kill" aria-pressed="false">Stop all agents</button>
+</header>
+
+<main class="floor">
+  <section class="map-wrap" aria-label="City map of live calls">
+    <canvas id="map"></canvas>
+    <div class="legend" aria-label="Agents">
+      <span style="--c:var(--inbound)">Sara, inbound</span>
+      <span style="--c:var(--outbound)">Adam, outbound</span>
+      <span style="--c:var(--chat)">Hala, WhatsApp</span>
+      <span style="--c:var(--collections)">Rania, collections</span>
+    </div>
+    <p class="hint" id="hint">Click any line to listen to that call.</p>
+    <div class="tip" id="tip" hidden></div>
+    <div class="banner" id="banner" hidden></div>
+  </section>
+
+  <aside class="rail">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-tab="live">Live <span id="n-live">0</span></button>
+      <button role="tab" aria-selected="false" data-tab="approvals">Needs you <span id="n-appr" class="badge">0</span></button>
+      <button role="tab" aria-selected="false" data-tab="log">Guardrail log</button>
+    </div>
+    <div class="panel" id="panel-live" role="tabpanel"><ol id="live-list" class="calls"></ol></div>
+    <div class="panel" id="panel-approvals" role="tabpanel" hidden>
+      <p class="note">Agents can't give discounts or long payment plans on their own. They ask, and you decide.</p>
+      <ol id="appr-list" class="approvals"></ol>
+    </div>
+    <div class="panel" id="panel-log" role="tabpanel" hidden>
+      <p class="note">Contacts the guardrails refused to make. Nothing on this list was dialled.</p>
+      <ol id="log-list" class="log"></ol>
+    </div>
+    <section class="callview" id="drawer" hidden aria-labelledby="d-title">
+      <button class="back" id="close">All calls</button>
+      <header>
+        <h2 id="d-title">Call</h2>
+        <p id="d-sub"></p>
+        <div class="d-actions">
+          <button id="listen" aria-pressed="false">Listen</button>
+          <button id="takeover">Take over as the customer</button>
+        </div>
+      </header>
+      <ol id="transcript" class="transcript" aria-live="polite"></ol>
+      <form id="reply" hidden>
+        <input id="reply-text" autocomplete="off" placeholder="Reply as the customer">
+        <button type="button" id="mic" title="Speak instead of typing" aria-label="Speak">Speak</button>
+        <button type="submit">Send</button>
+      </form>
+      <p class="d-note" id="d-note"></p>
+    </section>
+  </aside>
+</main>
+
+<footer class="stats" aria-label="Today's results">
+  <div><strong id="s-booked">0</strong><span>viewings booked</span></div>
+  <div><strong id="s-collected">AED 0</strong><span>collected</span></div>
+  <div><strong id="s-cpb">–</strong><span>AI cost per booking</span></div>
+  <div><strong id="s-opt">0</strong><span>opt-outs honoured</span></div>
+  <div><strong id="s-blocked">0</strong><span>contacts refused by guardrails</span></div>
+  <div class="ok"><strong id="s-viol">0</strong><span>policy violations</span></div>
+  <a class="src" href="https://github.com/lifegoulss-gif/call-center-city">How it works</a>
+</footer>
+
+
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
